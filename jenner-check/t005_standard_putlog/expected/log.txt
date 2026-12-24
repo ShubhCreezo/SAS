@@ -1,0 +1,101 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*This is a comment*/
+5          * This also is a comment;
+6          * This is the start of the DATA step
+7          * We can give any name to DATA step, here it is bank
+8          * We declare and read data in DATA step;
+9          data bank;
+10
+11         * labels are optional;
+12         *label dep="Deposit";
+13
+14         * By default the inputs are considered as numeric
+15         * To specify character variable we have to give variable name followed by $ sign
+16         * COMMAw.d allows to read comma embedded numeric values, here dep is being read as 14 char comma embedded numeric with zero decimal;
+17         input did age sex$ dep comma14.0;
+18
+19         * cards and datalines are used to provide instream data;
+20         cards;
+23         ;
+24
+
+NOTE: The data set WORK.BANK has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25         * if we don't give any value after title clause then no title gets printed, this prevents SAS from printing default title;
+26         title;
+27         * Below code allows us to remove default printing of date, time and page numbers;
+28         options nonumber nodate;
+29
+30         * This is PROC step, it prints data
+31         * giving NOOBS option allows us to remove the observation number column that gets printed by default;
+32         proc print noobs;
+33
+34         /* We can debug using PUTLOG, suppose there is a logic error which doesn't shows in the saslog, now we can use PUTLOG to print the values
+35         of the variables and thus can find if the values are getting correctly passed, this helps in finding symantic errors;
+36         This PUTLOG can be removed and the step can be resubmitted after we have corrected the error*/
+37         data sample;
+
+NOTE: There were 2 observations read from the data set WORK.BANK.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         set sashelp.class;
+39         avg= mean(height+weight);
+40         PUTLOG height= weight= avg=;
+41         if avg<30;
+42         run;
+Height=61.2 Weight=95 avg=156.2
+Height=63.8 Weight=105 avg=168.8
+Height=58.5 Weight=88 avg=146.5
+Height=53 Weight=62.5 avg=115.5
+Height=68 Weight=130 avg=198
+Height=60.5 Weight=92 avg=152.5
+Height=65.5 Weight=115 avg=180.5
+Height=57 Weight=78 avg=135
+Height=55.8 Weight=72 avg=127.8
+Height=64 Weight=108 avg=172
+Height=70.5 Weight=145 avg=215.5
+Height=62 Weight=97.5 avg=159.5
+Height=59.3 Weight=85 avg=144.3
+Height=61.8 Weight=93 avg=154.8
+Height=67.2 Weight=128 avg=195.2
+Height=55.5 Weight=75 avg=130.5
+Height=63 Weight=100 avg=163
+Height=52.5 Weight=58 avg=110.5
+Height=66 Weight=120 avg=186
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.SAMPLE has 0 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44         /* We can also use PUT statement to print our own error message along with variables(variable_name=; '=' sign allows us to print variable
+45         value along with its name else only value gets printed in log) */
+46         /* Here PUT statement is executed unconditionally although we can use it with IF THEN */
+47         data sample;
+48         set sashelp.class;
+49         avg= mean(height+weight);
+50         if avg<30;
+51         PUT "The condition is met";
+52         run;
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.SAMPLE has 0 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+53

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_numeric_formats",
+  "source_file": "Prog5_num_time.sas",
+  "source_blob_sha": "a435a1a0730f0accb7b9a64ecd99e8f95b321c4b",
+  "source_commit": "595919fe497a981616bf7997b8954c6f26be320b",
+  "notes": "Unmodified copy of Prog5_num_time.sas; options obs=100 cap in autoexec."
+}

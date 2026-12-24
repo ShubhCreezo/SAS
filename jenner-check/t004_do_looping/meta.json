@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_do_looping",
+  "source_file": "Prog15_do_looping.sas",
+  "source_blob_sha": "30a4919b8b6ce3b480c4a74e300a0906d9c3d749",
+  "source_commit": "595919fe497a981616bf7997b8954c6f26be320b",
+  "notes": "Unmodified copy of Prog15_do_looping.sas; options obs=100 cap in autoexec."
+}

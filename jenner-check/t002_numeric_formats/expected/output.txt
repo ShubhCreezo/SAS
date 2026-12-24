@@ -1,0 +1,21 @@
+                                                   The Jenner System             15:32 Thursday, December 24, 2026     1
+
+                             Obs    user      salary                               deposit
+
+                              1     Karma    400,000                  twenty-five thousand
+
+
+                                                   The Jenner System             15:32 Thursday, December 24, 2026     2
+
+                                         Obs    user      time_in      time_out
+
+                                          1     Karma    12:05:02    4:06:00 PM
+
+
+                                                   The Jenner System             15:32 Thursday, December 24, 2026     3
+
+                                                    student_
+                                             Obs      name      percentage
+
+                                              1      Karma          95%
+
