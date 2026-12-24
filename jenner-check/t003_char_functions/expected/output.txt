@@ -1,0 +1,6 @@
+                                                   The Jenner System             15:32 Thursday, December 24, 2026     1
+
+                                     Obs            str                  str1
+
+                                      1     hello! How are you?    Hi! How are you?
+

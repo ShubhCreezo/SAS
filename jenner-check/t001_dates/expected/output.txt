@@ -1,0 +1,9 @@
+                                                   The Jenner System             15:32 Thursday, December 24, 2026     1
+
+                                                 Obs    user      date
+
+                                                  1     Karma      Tue
+                                                  2     Gump       Mon
+                                                  3     Dan        Tue
+                                                  4     Jenny      Fri
+

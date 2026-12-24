@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dates",
+  "source_file": "Prog4_date.sas",
+  "source_blob_sha": "9d864fcb4e465a4a0beab6cae4bb44927bdce0a8",
+  "source_commit": "595919fe497a981616bf7997b8954c6f26be320b",
+  "notes": "Unmodified copy of Prog4_date.sas; options obs=100 cap in autoexec."
+}

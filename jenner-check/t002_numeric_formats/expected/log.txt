@@ -1,0 +1,89 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* This module will help us understand numeric data formats */
+5
+6          DATA numeric;
+7          input user$ salary deposit;
+8          /* using commaN.D we can specify format of numbers for comma and using dollarN.D for dollars*/
+9          informat salary comma7. deposit dollar7.;
+10         datalines;
+12         ;
+13
+
+NOTE: The data set WORK.NUMERIC has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         PROC PRINT data=numeric;
+15         * Using wordsN. we can print numeric date into words.;
+16         format salary comma7. deposit words34.;
+17         run;
+
+NOTE: There were 1 observations read from the data set WORK.NUMERIC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         * Below are various time formats;
+20         /*
+21         Data value 				informat 	format
+22         12dec2010:06:56:56am	datetime20.	dateampm20.
+23         15Nov2009:14:06:35		datetime18.	datetime18.
+24         15:08:45				time8.		time8.
+25         06:35:18pm				time10.		timeampm10.
+26         */
+27
+28         DATA time;
+29         input user$ time_in time_out;
+30         informat time_in time10. time_out time8. ;
+31         datalines;
+33         ;
+34
+
+NOTE: The data set WORK.TIME has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         PROC PRINT data=time;
+36         format time_in time8. time_out timeampm10.;
+37         run;
+
+NOTE: There were 1 observations read from the data set WORK.TIME.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         /* Below is SAS percent format */
+40         DATA num2;
+41         input student_name$ percentage;
+42         informat percentage percent3.2;
+43         datalines;
+45         ;
+
+NOTE: The data set WORK.NUM2 has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         PROC PRINT data=num2;
+47         format percentage percent5.;
+48         run;
+
+NOTE: There were 1 observations read from the data set WORK.NUM2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
